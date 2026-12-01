@@ -103,6 +103,7 @@ function wa(service){return 'https://wa.me/34722193861?text='+encodeURIComponent
 function safe(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 const serviceSlugs=['grabado-matriculas','antirrobo-igla','antirrobo-cbk','localizadores-gps','dashcam','pantallas-multimedia','carplay-android-auto','detectores-radar','camaras-marcha-atras','insonorizacion','equipos-sonido'];
 const serviceImages={
+ 'Grabado de matrículas':'https://res.cloudinary.com/dvvuwigmy/image/upload/v1796149310/cbk-grabado-matriculas_stocvq.webp',
  'Antirrobo CBK':'https://res.cloudinary.com/pcuis0hp/image/upload/v1794935399/IMG_3230.jpg',
  'Localizadores GPS':'https://res.cloudinary.com/pcuis0hp/image/upload/v1794939897/IMG_3274.jpg',
  'Antirrobo IGLA':'https://res.cloudinary.com/pcuis0hp/image/upload/v1794935120/abcdd7e0-2340-4147-874d-c1b52f324f49.jpg',
@@ -121,6 +122,7 @@ const serviceHero=document.querySelector('.service-page .service-hero');
 if(serviceHero){
  const slug=window.location.pathname.split('/').filter(Boolean).pop();
  const imageBySlug={
+  'grabado-matriculas':serviceImages['Grabado de matrículas'],
   'sistemas-antirrobo':serviceImages['Sistemas antirrobo'],
   'antirrobo-igla':serviceImages['Antirrobo IGLA'],
   'antirrobo-cbk':serviceImages['Antirrobo CBK'],
