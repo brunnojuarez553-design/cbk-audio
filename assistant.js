@@ -70,5 +70,6 @@
   finally{busy=false;submit.disabled=false;whatsapp();input.focus()}
  }
  form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
+ document.querySelectorAll('[data-courtesy-assistant]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();open(true);send('Quiero consultar la disponibilidad del vehículo de sustitución gratuito mientras realizáis el servicio en mi coche.')}));
  root.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.question)));
 })();
