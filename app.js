@@ -87,13 +87,13 @@
 
 /* CBK service catalogue — links generate a prefilled WhatsApp enquiry. */
 const items=[
- ['Grabado de matrículas','Protección','Grabamos la matrícula en los cristales de tu vehículo como medida visible y disuasoria frente al robo y la reventa.'],
  ['Antirrobo IGLA','Protección','Sistemas IGLA con consulta previa de compatibilidad e instalación profesional.'],
  ['Antirrobo CBK','Protección','Sistema antirrobo CBK con instalación adaptada a tu vehículo. Consulta opciones y compatibilidad.'],
  ['Localizadores GPS','Protección','Consulta de equipos y posibilidades de localización para vehículos.'],
  ['Dashcam','Tecnología','Cámaras a bordo con integración profesional.'],
  ['Pantallas multimedia','Tecnología','Actualización de la experiencia multimedia del coche.'],
  ['CarPlay y Android Auto','Tecnología','Activación e integración sujetas a compatibilidad.'],
+ ['Grabado de matrículas','Protección','Grabamos la matrícula en los cristales de tu vehículo como medida visible y disuasoria frente al robo y la reventa.'],
  ['Detectores de radar','Tecnología','Consultas sobre equipamiento dentro de la normativa aplicable en España.'],
  ['Cámaras de marcha atrás','Tecnología','Mejora la visibilidad durante las maniobras.'],
  ['Insonorización','Sonido','Opciones de tratamiento acústico para el interior del vehículo.'],
@@ -101,7 +101,7 @@ const items=[
 ];
 function wa(service){return 'https://wa.me/34722193861?text='+encodeURIComponent('Hola David, quiero información sobre '+service+' para mi vehículo.');}
 function safe(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-const serviceSlugs=['grabado-matriculas','antirrobo-igla','antirrobo-cbk','localizadores-gps','dashcam','pantallas-multimedia','carplay-android-auto','detectores-radar','camaras-marcha-atras','insonorizacion','equipos-sonido'];
+const serviceSlugs=['antirrobo-igla','antirrobo-cbk','localizadores-gps','dashcam','pantallas-multimedia','carplay-android-auto','grabado-matriculas','detectores-radar','camaras-marcha-atras','insonorizacion','equipos-sonido'];
 const serviceImages={
  'Grabado de matrículas':'https://res.cloudinary.com/dvvuwigmy/image/upload/v1796149310/cbk-grabado-matriculas_stocvq.webp',
  'Antirrobo CBK':'https://res.cloudinary.com/pcuis0hp/image/upload/v1794935399/IMG_3230.jpg',
