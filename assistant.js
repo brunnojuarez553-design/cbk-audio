@@ -57,10 +57,10 @@
   bubble(text,'user');history.push({role:'user',content:text});const waiting=bubble('Escribiendo…','bot thinking');
   try{
    const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-16),details:details()})});
-   const data=await res.json();if(!res.ok)throw Error(data.error||'No disponible');
+   const data=await res.json();if(!res.ok){if(data.collected)for(const k of fields){const el=root.querySelector('[name="'+k+'"]');if(el&&data.collected[k])el.value=data.collected[k]}throw Error(data.error||'No disponible');}
    waiting.remove();bubble(cleanReply(data.reply)||'Puedes continuar tu consulta con CBK.','bot');history.push({role:'assistant',content:data.reply});history=history.slice(-16);
    if(data.collected&&typeof data.collected==='object'){
-    fields.forEach(k=>{const el=root.querySelector('[name="'+k+'"]');const value=data.collected[k];if(el&&!el.value&&typeof value==='string'&&value.trim()){const v=value.trim();if(el.tagName==='SELECT'){const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/a$/,'o');const option=[...el.options].find(o=>norm(o.value)===norm(v));if(option)el.value=option.value}else el.value=v}});
+    fields.forEach(k=>{const el=root.querySelector('[name="'+k+'"]');const value=data.collected[k];if(el&&typeof value==='string'&&value.trim()){const v=value.trim();if(el.tagName==='SELECT'){const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/a$/,'o');const option=[...el.options].find(o=>norm(o.value)===norm(v));if(option)el.value=option.value}else el.value=v}});
     if(typeof data.collected.preferredTime==='string'&&data.collected.preferredTime.trim())preferredTime=data.collected.preferredTime.trim();
    }
    if(data.intent||data.ready||data.handoff)handoffIntent=true;
