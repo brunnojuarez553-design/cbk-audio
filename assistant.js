@@ -10,7 +10,7 @@
  <div class="cbk-ai-messages" aria-live="polite"><div class="cbk-ai-msg bot">¡Hola! Soy el asistente virtual de CBK. ¿En qué puedo ayudarte con tu vehículo? Puedo orientarte sobre seguridad IGLA, Toyota, GPS, audio y mucho más.</div></div>
  <div class="cbk-ai-chips"><button type="button" data-question="Quiero proteger mi coche con IGLA, ¿cómo funciona?">PROTECCIÓN IGLA</button><button type="button" data-question="¿Qué soluciones de seguridad ofrecéis para Toyota?">TOYOTA</button><button type="button" data-question="Quiero asesoramiento para mi vehículo">ASESORAMIENTO</button></div>
  <div class="cbk-ai-lead"><a class="cbk-ai-ready-wa" href="https://wa.me/34722193861" target="_blank" rel="noopener noreferrer" hidden>ENVIAR CONSULTA POR WHATSAPP ↗<small>REVISA Y ENVÍA EL MENSAJE EN WHATSAPP · NO ES UNA RESERVA</small></a><button type="button" class="cbk-ai-lead-toggle" aria-expanded="false"><svg class="cbk-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2Z"/></svg> PREPARAR MI CONSULTA POR WHATSAPP <span><svg class="cbk-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
- <div class="cbk-ai-lead-body" hidden><p>Cuéntanos los detalles de tu coche para que podamos asesorarte mejor. Indica marca, modelo y año para preparar tu consulta. Los demás datos son opcionales.</p>
+ <div class="cbk-ai-lead-body" hidden><p>Cuéntanos los detalles de tu coche para que podamos asesorarte mejor. Completa tu nombre, marca, modelo, año, transmisión y combustible para enviar tu consulta.</p>
  <div class="cbk-ai-fields"><label>Tu nombre<input name="name" maxlength="70" autocomplete="given-name" placeholder="¿Cómo te llamas?"></label><label>Marca del vehículo<input name="brand" maxlength="70" placeholder="Ej. Toyota"></label><label>Modelo<input name="model" maxlength="70" placeholder="Ej. Corolla Cross"></label><label>Año<input name="year" inputmode="numeric" maxlength="4" placeholder="Ej. 2024"></label><label>Transmisión<select name="transmission"><option value="">Seleccionar</option><option>Manual</option><option>Automático</option></select></label><label>Combustible<select name="fuel"><option value="">Seleccionar</option><option>Gasolina</option><option>Diésel</option><option>Híbrido</option><option>Híbrido enchufable</option><option>Eléctrico</option><option>Otro</option></select></label><label class="wide">¿Qué necesitas?<textarea name="interest" rows="2" maxlength="450" placeholder="Ej. Instalar IGLA 231 y localizador GPS"></textarea></label></div>
  <a class="cbk-ai-whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/34722193861">ENVIAR CONSULTA A CBK POR WHATSAPP ↗</a><small class="cbk-ai-privacy">Al pulsar, se abrirá WhatsApp con los datos que hayas decidido compartir. Revisa el mensaje antes de enviarlo.</small></div></div>
  <form class="cbk-ai-compose"><input aria-label="Escribe tu consulta" maxlength="1800" placeholder="Escribe tu consulta..." required><button type="submit" aria-label="Enviar mensaje"><svg class="cbk-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></button></form>
@@ -29,7 +29,7 @@
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)open(false)});
  leadToggle.addEventListener('click',()=>{leadBody.hidden=!leadBody.hidden;leadToggle.setAttribute('aria-expanded',String(!leadBody.hidden));if(!leadBody.hidden)leadBody.querySelector('input')?.focus()});
  const fields=['name','brand','model','year','transmission','fuel','interest'];
- const required=['brand','model','year'];
+ const required=['name','brand','model','year','transmission','fuel'];
  const isComplete=()=>required.every(k=>details()[k].trim().length>0)&&/^(19|20)\d{2}$/.test(details().year);
  const updateHandoff=()=>{const complete=isComplete();readyWa.hidden=!(handoffIntent&&complete);wa.hidden=!complete;wa.setAttribute('aria-disabled',String(!complete));if(complete)whatsapp()};
  const details=()=>Object.fromEntries(fields.map(k=>[k,(root.querySelector('[name="'+k+'"]')?.value||'').trim()]));
@@ -66,7 +66,7 @@
    if(data.intent||data.ready||data.handoff)handoffIntent=true;
    updateHandoff();
    messages.scrollTop=messages.scrollHeight;
-  }catch(e){waiting.remove();bubble('No hemos podido conectar. Indica la marca, el modelo y el año en Preparar mi consulta para continuar por WhatsApp.','bot error');handoffIntent=true;updateHandoff()}
+  }catch(e){waiting.remove();bubble('No hemos podido conectar. Completa tu nombre, marca, modelo, año, transmisión y combustible en Preparar mi consulta para continuar por WhatsApp.','bot error');handoffIntent=true;updateHandoff()}
   finally{busy=false;submit.disabled=false;whatsapp();input.focus()}
  }
  form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
